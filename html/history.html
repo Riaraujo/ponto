@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ponto Eletrônico - Histórico</title>
+    <link rel="stylesheet" href="../css/history.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="company-info">
+                <div class="logo">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="company-details">
+                    <h1>TechCorp Sistemas</h1>
+                    <p>Sistema de Controle de Ponto</p>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="page-title">Histórico de Registros</span>
+                        <span class="current-user" id="currentUserName">Selecione um usuário</span>
+                    </div>
+                    <div class="header-actions">
+                        <button class="back-btn" id="backBtn">
+                            <i class="fas fa-arrow-left"></i>
+                            Voltar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Seleção de Usuário Section -->
+            <section class="user-selection-section">
+                <h2>Seleção de Usuário</h2>
+                <div class="user-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="selectedUser">Usuário</label>
+                            <select id="selectedUser" required>
+                                <option value="">Selecione um usuário</option>
+                                <option value="admin">Administrador</option>
+                                <option value="funcionario1">João Silva</option>
+                                <option value="funcionario2">Maria Santos</option>
+                                <option value="001">Pedro Oliveira</option>
+                                <option value="002">Ana Costa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="userPassword">Senha</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="userPassword" placeholder="Digite a senha" required>
+                                <button type="button" class="toggle-password" id="togglePassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="button" class="validate-btn" id="validateUser">
+                                <i class="fas fa-check"></i>
+                                Validar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="current-user-display" id="currentUserDisplay" style="display: none;">
+                        <div class="user-badge">
+                            <i class="fas fa-user-check"></i>
+                            <span>Consultando histórico de: <strong id="activeUserName">-</strong></span>
+                            <button type="button" class="change-user-btn" id="changeUser">
+                                <i class="fas fa-user-edit"></i>
+                                Trocar Usuário
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filtros -->
+            <section class="filters-section" id="filtersSection" style="display: none;">
+                <h2>Filtros</h2>
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="monthFilter">Mês</label>
+                        <select id="monthFilter">
+                            <option value="">Todos os meses</option>
+                            <option value="0">Janeiro</option>
+                            <option value="1">Fevereiro</option>
+                            <option value="2">Março</option>
+                            <option value="3">Abril</option>
+                            <option value="4">Maio</option>
+                            <option value="5">Junho</option>
+                            <option value="6">Julho</option>
+                            <option value="7">Agosto</option>
+                            <option value="8">Setembro</option>
+                            <option value="9">Outubro</option>
+                            <option value="10">Novembro</option>
+                            <option value="11">Dezembro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="yearFilter">Ano</label>
+                        <select id="yearFilter">
+                            <option value="">Todos os anos</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Período</label>
+                        <div class="date-range">
+                            <input type="date" id="startDate" placeholder="Data inicial">
+                            <span>até</span>
+                            <input type="date" id="endDate" placeholder="Data final">
+                        </div>
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button class="filter-btn" id="applyFilters">
+                            <i class="fas fa-search"></i>
+                            Filtrar
+                        </button>
+                        <button class="clear-btn" id="clearFilters">
+                            <i class="fas fa-times"></i>
+                            Limpar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resumo do Período -->
+            <section class="summary-section" id="summarySection" style="display: none;">
+                <h2>Resumo do Período</h2>
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-value" id="totalDays">0</div>
+                            <div class="card-label">Dias Trabalhados</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-value" id="totalHours">0h 0m</div>
+                            <div class="card-label">Total de Horas</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-value" id="averageHours">0h 0m</div>
+                            <div class="card-label">Média Diária</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-value" id="irregularDays">0</div>
+                            <div class="card-label">Dias Irregulares</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exportar Dados -->
+            <section class="export-section" id="exportSection" style="display: none;">
+                <h2>Exportar Dados</h2>
+                <div class="export-buttons">
+                    <button class="export-btn pdf" id="exportPDF">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Exportar PDF</span>
+                        <small>Relatório completo</small>
+                    </button>
+                    
+                    <button class="export-btn excel" id="exportExcel">
+                        <i class="fas fa-file-excel"></i>
+                        <span>Exportar Excel</span>
+                        <small>Planilha de dados</small>
+                    </button>
+                    
+                    <button class="export-btn print" id="printReport">
+                        <i class="fas fa-print"></i>
+                        <span>Imprimir</span>
+                        <small>Versão para impressão</small>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Registros de Ponto -->
+            <section class="records-section" id="recordsSection" style="display: none;">
+                <h2>Registros de Ponto</h2>
+                
+                <div class="table-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Buscar por data...">
+                    </div>
+                    <div class="table-info">
+                        <span id="recordsInfo">Mostrando 0 de 0 registros</span>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="records-table" id="recordsTable">
+                        <thead>
+                            <tr>
+                                <th class="sortable" data-column="date">
+                                    Data
+                                    <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-column="entrada">
+                                    Entrada
+                                    <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-column="almoco-saida">
+                                    Saída Almoço
+                                    <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-column="almoco-volta">
+                                    Volta Almoço
+                                    <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-column="saida">
+                                    Saída
+                                    <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-column="total">
+                                    Total Horas
+                                    <i class="fas fa-sort"></i>
+                                </th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsTableBody">
+                            <!-- Dados serão inseridos via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="pagination" id="pagination">
+                        <!-- Paginação será gerada via JavaScript -->
+                    </div>
+                    <div class="items-per-page">
+                        <label for="itemsPerPage">Itens por página:</label>
+                        <select id="itemsPerPage">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mensagem quando nenhum usuário está selecionado -->
+            <section class="no-user-section" id="noUserSection">
+                <div class="no-user-message">
+                    <div class="message-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Selecione um Usuário</h3>
+                    <p>Para visualizar o histórico de registros, selecione e valide um usuário acima.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal de Detalhes -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detalhes do Registro</h3>
+                <button class="close-btn" id="closeDetailsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="detailsModalBody">
+                <!-- Conteúdo será inserido via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <script src="../js/history.js"></script>
+</body>
+</html>
+

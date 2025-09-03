@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ponto Eletrônico - Dashboard</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="company-info">
+                <div class="logo">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="company-details">
+                    <h1>TechCorp Sistemas</h1>
+                    <p>Sistema de Controle de Ponto</p>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="datetime-display">
+                    <div class="current-date" id="currentDate"></div>
+                    <div class="current-time" id="currentTime"></div>
+                </div>
+                <div class="system-title">
+                    <span class="system-name">Sistema de Ponto Eletrônico</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Seleção de Usuário Section -->
+            <section class="user-selection-section">
+                <h2>Seleção de Usuário</h2>
+                <div class="user-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="selectedUser">Usuário</label>
+                            <select id="selectedUser" required>
+                                <option value="">Selecione um usuário</option>
+                                <option value="admin">Administrador</option>
+                                <option value="funcionario1">Rian Araujo</option>
+                                <option value="funcionario2">Maria Santos</option>
+                                <option value="001">Pedro Oliveira</option>
+                                <option value="002">Ana Costa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="userPassword">Senha</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="userPassword" placeholder="Digite a senha" required>
+                                <button type="button" class="toggle-password" id="togglePassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="button" class="validate-btn" id="validateUser">
+                                <i class="fas fa-check"></i>
+                                Validar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="current-user-display" id="currentUserDisplay" style="display: none;">
+                        <div class="user-badge">
+                            <i class="fas fa-user-check"></i>
+                            <span>Usuário ativo: <strong id="activeUserName">-</strong></span>
+                            <button type="button" class="change-user-btn" id="changeUser">
+                                <i class="fas fa-user-edit"></i>
+                                Trocar Usuário
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Registro de Ponto Section -->
+            <section class="punch-section">
+                <h2>Registro de Ponto</h2>
+                <div class="punch-buttons" id="punchButtons" style="display: none;">
+                    <button class="punch-btn entrada" data-type="entrada">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Entrada</span>
+                        <small>Registrar chegada</small>
+                    </button>
+                    <button class="punch-btn almoco-saida" data-type="almoco-saida">
+                        <i class="fas fa-utensils"></i>
+                        <span>Início do Almoço</span>
+                        <small>Pausar expediente</small>
+                    </button>
+                    <button class="punch-btn almoco-volta" data-type="almoco-volta">
+                        <i class="fas fa-coffee"></i>
+                        <span>Volta do Almoço</span>
+                        <small>Retomar expediente</small>
+                    </button>
+                    <button class="punch-btn saida" data-type="saida">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Saída</span>
+                        <small>Finalizar expediente</small>
+                    </button>
+                </div>
+                <div class="user-required-message" id="userRequiredMessage">
+                    <div class="message-content">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Selecione e valide um usuário para registrar o ponto</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Today's Records Section -->
+            <section class="today-records">
+                <h2>Registros de Hoje</h2>
+                <div class="records-display" id="todayRecords">
+                    <div class="no-records">
+                        <i class="fas fa-calendar-day"></i>
+                        <p>Selecione um usuário para ver os registros</p>
+                    </div>
+                </div>
+                <button class="save-btn" id="saveRecords" style="display: none;">
+                    <i class="fas fa-save"></i>
+                    Gravar Registros
+                </button>
+            </section>
+
+            <!-- Calendar Section -->
+            <section class="calendar-section">
+                <h2>Calendário do Mês</h2>
+                <div class="calendar-header">
+                    <button class="nav-btn" id="prevMonth">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <h3 id="currentMonth">Janeiro 2025</h3>
+                    <button class="nav-btn" id="nextMonth">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be generated by JavaScript -->
+                </div>
+                <div class="calendar-legend">
+                    <div class="legend-item">
+                        <span class="legend-color has-records"></span>
+                        <span>Dias com registro</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color today"></span>
+                        <span>Hoje</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <h2>Ações Rápidas</h2>
+                <div class="action-buttons">
+                    <button class="action-btn" id="viewHistory">
+                        <i class="fas fa-history"></i>
+                        <span>Ver Histórico</span>
+                    </button>
+                    <button class="action-btn" id="exportData">
+                        <i class="fas fa-download"></i>
+                        <span>Exportar Dados</span>
+                    </button>
+                    <button class="action-btn" id="printReport">
+                        <i class="fas fa-print"></i>
+                        <span>Imprimir Relatório</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal de Confirmação -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirmar Registro</h3>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="confirmation-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <p id="confirmMessage">Confirmar registro de entrada?</p>
+                <div class="user-info-modal">
+                    <span>Usuário: <strong id="confirmUser">-</strong></span>
+                </div>
+                <div class="time-display">
+                    <span id="confirmTime">14:30:25</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="cancelBtn">Cancelar</button>
+                <button class="btn-confirm" id="confirmBtn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
+
